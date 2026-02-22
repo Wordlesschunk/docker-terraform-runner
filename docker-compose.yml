@@ -1,0 +1,13 @@
+services:
+  terraform:
+    build: .
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - terraform-plugin-cache:/root/.terraform.d/plugin-cache
+    environment:
+      TF_PLUGIN_CACHE_DIR: /root/.terraform.d/plugin-cache
+    entrypoint: ["terraform"]
+
+volumes:
+  terraform-plugin-cache:
